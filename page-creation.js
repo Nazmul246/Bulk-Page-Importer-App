@@ -1,13 +1,14 @@
 const axios = require("axios");
 const fs = require("fs");
 const csv = require("csv-parser");
+require("dotenv").config();
 
 // --- CONFIGURATION ---
-const SHOP_NAME = "giftsnorway"; // e.g., 'everhygienic'
-const CLIENT_ID = "place your client id here";
-const CLIENT_SECRET = "place your client secret here";
-const CSV_FILE = "test_main_clean_pages.csv";
-const API_VERSION = "2026-04";
+const SHOP_NAME = process.env.SHOP_NAME;
+const CLIENT_ID = process.env.CLIENT_ID;
+const CLIENT_SECRET = process.env.CLIENT_SECRET;
+const CSV_FILE = process.env.CSV_FILE;
+const API_VERSION = process.env.API_VERSION;
 
 // --- 1. GET ACCESS TOKEN ---
 async function getAccessToken() {
